@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.23
+
+- Add `LepsiosAnalytics` Vue plugin: Umami pageviews/events (`useAnalytics().track`, `v-track`) and optional GlitchTip via `@sentry/vue`.
+- Empty config is a silent no-op. DNT/GPC is honoured. GlitchTip `beforeSend` strips email, IP and user data.
+- `@sentry/vue` is an optional peer. Not published as a separate npm package.
+
 ## 0.8.22
 
 - `FieldInputPhone`: lazy-load phone selector UI and styles.
