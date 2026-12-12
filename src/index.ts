@@ -157,6 +157,25 @@ export type { NotifyOptions, NotifyFromApiErrorOptions } from './types/notify'
 export { useScrollReveal } from './composables/ui/scroll-reveal'
 export { useTermWindow } from './composables/ui/use-term-window'
 export { useMarkdown } from './composables/use-markdown'
+export {
+  LepsiosAnalytics,
+  createLepsiosAnalyticsPlugin,
+  useAnalytics,
+  createAnalytics,
+  vTrack,
+  createTrackDirective,
+  resolveTrackBinding,
+  resolveAnalyticsConfig,
+} from './lib/analytics'
+export type {
+  AnalyticsApi,
+  AnalyticsTrackData,
+  LepsiosAnalyticsConfig,
+  LepsiosAnalyticsRouter,
+  LepsiosAnalyticsVueOptions,
+  ResolvedAnalyticsConfig,
+  TrackBinding,
+} from './lib/analytics'
 
 export { default as Field } from './components/field/field.vue'
 export { default as FieldGroup } from './components/field/group.vue'

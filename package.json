@@ -1,12 +1,15 @@
 {
   "name": "@lepsios/vue",
-  "version": "0.8.22",
+  "version": "0.8.23",
   "type": "module",
   "description": "Shared Vue 3 components and composables for Vite and Nuxt applications",
   "license": "PolyForm-Noncommercial-1.0.0",
   "files": [
     "src"
   ],
+  "scripts": {
+    "test": "vitest run"
+  },
   "exports": {
     "./package.json": "./package.json",
     ".": {
@@ -46,10 +49,16 @@
     "sortablejs": "^1.15.0",
     "tailwind-merge": "^3.3.1",
     "vaul-vue": "^0.4.1",
+    "@sentry/vue": "^10.0.0",
     "vue": "^3.5.0",
     "vue-router": "^4.0.0",
     "vue-i18n": "^11.0.0",
     "vue-sonner": "^2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@sentry/vue": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@types/markdown-it": "^14.1.2",
@@ -58,6 +67,9 @@
   },
   "devDependencies": {
     "alexbednov-phone-select": "^0.4.8",
+    "happy-dom": "^20.0.10",
+    "vitest": "^4.0.15",
+    "vue": "^3.5.0",
     "vue-router": "^4.5.1"
   }
 }
