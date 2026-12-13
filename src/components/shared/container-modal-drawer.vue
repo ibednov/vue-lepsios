@@ -88,7 +88,7 @@ const drawerFullscreenClass = [
             </DialogHeader>
             <div
                 :class="[dialogContentSlotClass]"
-                class="max-h-[80vh] overflow-y-auto "
+                class="max-h-[80vh] min-w-0 overflow-y-auto overflow-x-hidden"
             >
                 <slot :close="close" />
             </div>
