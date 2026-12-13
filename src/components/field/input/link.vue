@@ -61,15 +61,16 @@ const handleInput = (value: string | number | undefined) => {
 </script>
 
 <template>
-  <div class="grid w-full">
-    <ButtonGroup class="!gap-0 w-full">
+  <!-- ponytail: ButtonGroup defaults to w-fit; stretch input to parent -->
+  <div class="w-full min-w-0">
+    <ButtonGroup class="!gap-0 !w-full max-w-full">
       <ButtonGroupText
         as-child
-        class="text-xs"
+        class="text-xs shrink-0"
       >
         <Label for="url">https://</Label>
       </ButtonGroupText>
-      <InputGroup>
+      <InputGroup class="min-w-0 flex-1">
         <InputGroupInput
           :id="props.id"
           :model-value="displayValue"
