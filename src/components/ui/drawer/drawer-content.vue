@@ -19,7 +19,7 @@ const forwarded = useForwardPropsEmits(props, emits)
             data-slot="drawer-content"
             v-bind="forwarded"
             :class="cn(
-                `group/drawer-content bg-background backdrop-blur-xl fixed z-[99] flex h-auto flex-col !rounded-t-4xl
+                `group/drawer-content bg-background backdrop-blur-xl fixed z-[99] flex h-auto flex-col overflow-hidden !rounded-t-4xl
         border-t-2 border-white/20
         `,
                 `data-[vaul-drawer-direction=top]:inset-x-0 data-[vaul-drawer-direction=top]:top-0 data-[vaul-drawer-direction=top]:mb-24 data-[vaul-drawer-direction=top]:max-h-[80vh] data-[vaul-drawer-direction=top]:rounded-b-lg`,
@@ -31,7 +31,7 @@ const forwarded = useForwardPropsEmits(props, emits)
         >
             <div class="bg-muted mx-auto mt-4 hidden h-2 w-[100px] shrink-0 rounded-full group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
             <div
-                class="min-w-0 w-full max-w-full pb-10 overflow-y-auto overflow-x-hidden max-h-fit"
+                class="relative min-h-0 min-w-0 w-full max-w-full max-h-fit overflow-x-hidden overflow-y-auto pb-10"
             >
                 <slot />
             </div>

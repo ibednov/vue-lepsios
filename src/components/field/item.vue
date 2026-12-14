@@ -223,7 +223,7 @@ const isDrawerAppearance = computed(() => data.value?.appearance === 'drawer')
 
     <div
       v-else
-      class="flex flex-col gap-2"
+      class="flex w-full min-w-0 flex-col gap-2"
     >
       <Label
         v-if="isShowLabel"

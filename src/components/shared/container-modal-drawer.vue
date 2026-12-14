@@ -160,7 +160,7 @@ const drawerFullscreenClass = [
                 <div
                     :class="[
                         { 'mb-10': drawerHideFooter },
-                        'min-w-0 max-w-full',
+                        'relative min-w-0 max-w-full overflow-hidden',
                         drawerContentSlotClass,
                     ]"
                 >
