@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.27
+
+- `CrmTeamMembersView`: optional `#row-actions` slot (member prop) adds a trailing actions column when provided.
+
 ## 0.8.23
 
 - Add `LepsiosAnalytics` Vue plugin: Umami pageviews/events (`useAnalytics().track`, `v-track`) and optional GlitchTip via `@sentry/vue`.

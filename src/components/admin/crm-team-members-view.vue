@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, h, ref } from 'vue'
+import { computed, h, ref, useSlots } from 'vue'
 import type { ColumnDef } from '@tanstack/vue-table'
 import CrmDataTable from './crm-data-table.vue'
 import { Badge } from '../ui/badge'
@@ -30,6 +30,7 @@ const props = withDefaults(defineProps<{
     previous: string
     next: string
     unnamed?: string
+    actions?: string
   }
   roleLabel?: (roleKey: string) => string
   locale?: string
@@ -37,7 +38,12 @@ const props = withDefaults(defineProps<{
 }>(), { loading: false, error: null, locale: undefined, pageSize: 10 })
 
 const emit = defineEmits<{ retry: [] }>()
-defineSlots<{ toolbar?: () => unknown, 'retry-label'?: () => unknown }>()
+defineSlots<{
+  toolbar?: () => unknown
+  'retry-label'?: () => unknown
+  'row-actions'?: (props: { member: CrmTeamMemberRow }) => unknown
+}>()
+const slots = useSlots()
 const search = ref('')
 const page = ref(1)
 const normalizedSearch = computed(() => search.value.trim().toLocaleLowerCase())
@@ -53,31 +59,43 @@ const pageMembers = computed(() => filtered.value.slice((page.value - 1) * props
 const pagination = computed(() => ({ page: page.value, perPage: props.pageSize, totalCount: filtered.value.length, totalPages: pageCount.value }))
 const roleText = (key: string) => props.roleLabel?.(key) ?? key
 const dateText = (date: string) => new Intl.DateTimeFormat(props.locale, { dateStyle: 'medium' }).format(new Date(date))
-const columns = computed<ColumnDef<CrmTeamMemberRow, unknown>[]>(() => [
-  {
-    id: 'identity',
-    accessorFn: member => `${member.displayName} ${member.email ?? ''} ${(member.identifiers ?? []).map(item => `${item.label} ${item.value}`).join(' ')}`,
-    header: props.labels.identity,
-    cell: ({ row }) => h('div', { class: 'min-w-0' }, [
-      h('div', { class: 'font-medium' }, row.original.displayName || props.labels.unnamed || '—'),
-      ...(row.original.email ? [h('div', { class: 'mt-1 text-xs text-muted-foreground' }, row.original.email)] : []),
-      ...(row.original.identifiers ?? []).map(item => h('div', { class: 'mt-1 break-all text-xs text-muted-foreground', key: `${item.label}:${item.value}` }, [h('span', `${item.label}: `), h('span', { class: 'font-mono' }, item.value)])),
-    ]),
-  },
-  {
-    accessorKey: 'roleKeys',
-    header: props.labels.roles,
-    cell: ({ row }) => row.original.roleKeys.length
-      ? h('div', { class: 'flex flex-wrap gap-1' }, row.original.roleKeys.map(key => h(Badge, { key, variant: 'outline' }, () => roleText(key))))
-      : h('span', { class: 'text-muted-foreground' }, '—'),
-  },
-  {
-    id: 'createdAt',
-    accessorFn: member => member.createdAt ?? '',
-    header: props.labels.createdAt,
-    cell: ({ row }) => h('span', { class: 'text-sm text-muted-foreground' }, row.original.createdAt ? dateText(row.original.createdAt) : '—'),
-  },
-])
+const columns = computed<ColumnDef<CrmTeamMemberRow, unknown>[]>(() => {
+  const cols: ColumnDef<CrmTeamMemberRow, unknown>[] = [
+    {
+      id: 'identity',
+      accessorFn: member => `${member.displayName} ${member.email ?? ''} ${(member.identifiers ?? []).map(item => `${item.label} ${item.value}`).join(' ')}`,
+      header: props.labels.identity,
+      cell: ({ row }) => h('div', { class: 'min-w-0' }, [
+        h('div', { class: 'font-medium' }, row.original.displayName || props.labels.unnamed || '—'),
+        ...(row.original.email ? [h('div', { class: 'mt-1 text-xs text-muted-foreground' }, row.original.email)] : []),
+        ...(row.original.identifiers ?? []).map(item => h('div', { class: 'mt-1 break-all text-xs text-muted-foreground', key: `${item.label}:${item.value}` }, [h('span', `${item.label}: `), h('span', { class: 'font-mono' }, item.value)])),
+      ]),
+    },
+    {
+      accessorKey: 'roleKeys',
+      header: props.labels.roles,
+      cell: ({ row }) => row.original.roleKeys.length
+        ? h('div', { class: 'flex flex-wrap gap-1' }, row.original.roleKeys.map(key => h(Badge, { key, variant: 'outline' }, () => roleText(key))))
+        : h('span', { class: 'text-muted-foreground' }, '—'),
+    },
+    {
+      id: 'createdAt',
+      accessorFn: member => member.createdAt ?? '',
+      header: props.labels.createdAt,
+      cell: ({ row }) => h('span', { class: 'text-sm text-muted-foreground' }, row.original.createdAt ? dateText(row.original.createdAt) : '—'),
+    },
+  ]
+  // ponytail: optional host actions column only when slot is provided
+  if (slots['row-actions']) {
+    cols.push({
+      id: 'actions',
+      header: props.labels.actions ?? '',
+      enableSorting: false,
+      cell: ({ row }) => slots['row-actions']!({ member: row.original }),
+    })
+  }
+  return cols
+})
 
 const onSearch = (value: string | number | undefined) => {
   search.value = String(value ?? '')
@@ -120,4 +138,3 @@ const changePage = (next: number) => {
     </template>
   </CrmDataTable>
 </template>
-
