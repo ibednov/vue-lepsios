@@ -274,3 +274,4 @@ export { LandingFaqSection, LandingFooterSection, LandingHero, LandingNavbar } f
 export type { LandingFaqItem, LandingFooterLink, LandingHeroAction, LandingHeroCta, LandingHeroVariant, LandingNavAction, LandingNavItem } from './components/landing'
 export { LandingFeatureGrid, LandingStepsSection, LandingCallToAction } from './components/landing'
 export type { LandingFeatureItem, LandingStepItem, LandingCallToActionAction } from './components/landing'
+export { default as LinkInput } from './components/shared/LinkInput.vue'
