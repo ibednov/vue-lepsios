@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.28
+
+- `EntityCard`: `min-w-0` / overflow on person/inbox/thumb-row so long names cannot force page horizontal scroll.
+- Button `size=badge`: allow shrink + ellipsis (`min-w-0 max-w-full overflow-hidden`) for shop-link chips in tight cards.
+
 ## 0.8.27
 
 - `CrmTeamMembersView`: optional `#row-actions` slot (member prop) adds a trailing actions column when provided.

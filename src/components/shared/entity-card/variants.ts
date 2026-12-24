@@ -6,9 +6,10 @@ export const entityCardVariants = cva(
   {
     variants: {
       variant: {
-        'person': 'flex flex-col gap-4 rounded-3xl p-4',
-        'inbox': 'flex w-full items-center gap-3 rounded-3xl p-4 text-left transition hover:bg-lepsios-field/60',
-        'thumb-row': 'rounded-2xl p-3',
+        // min-w-0 + overflow-hidden: long titles/names must shrink, not widen the page
+        'person': 'flex min-w-0 w-full flex-col gap-4 overflow-hidden rounded-3xl p-4',
+        'inbox': 'flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-3xl p-4 text-left transition hover:bg-lepsios-field/60',
+        'thumb-row': 'min-w-0 w-full overflow-hidden rounded-2xl p-3',
         'case-term': 'flex flex-col gap-3 rounded-xl border border-foreground/15 bg-foreground/[0.03] p-[22px] text-inherit no-underline transition hover:-translate-y-0.5 hover:border-[color:var(--lepsios-term-accent,#2f6a14)] dark:bg-[#121212]',
       },
       density: {

@@ -60,14 +60,14 @@ const handleClick = () => {
     >
         <!-- person: leading row + actions -->
         <template v-if="variant === 'person'">
-            <div class="flex items-center gap-3">
+            <div class="flex min-w-0 items-center gap-3">
                 <div
                     v-if="slots.leading"
                     class="shrink-0"
                 >
                     <slot name="leading" />
                 </div>
-                <div class="flex min-w-0 flex-1 flex-col">
+                <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
                     <slot name="title" />
                     <slot name="subtitle" />
                 </div>
@@ -80,7 +80,7 @@ const handleClick = () => {
             </div>
             <div
                 v-if="slots.actions"
-                class="flex items-center gap-2"
+                class="flex min-w-0 flex-wrap items-center gap-2"
             >
                 <slot name="actions" />
             </div>

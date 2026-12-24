@@ -45,7 +45,8 @@ export const buttonVariants = cva(
         'empty': 'h-auto px-0 py-0',
         'pill': 'h-auto rounded-full px-4 py-2 text-sm font-normal',
         'pill-icon': 'size-10 shrink-0 rounded-full p-0 justify-center',
-        'badge': 'h-9 w-fit min-h-9 shrink-0 rounded-full px-4 pt-2 pb-[9px] text-xs font-medium gap-0.5',
+        // min-w-0 + no shrink-0: shop chips can ellipsis inside narrow cards
+        'badge': 'h-9 max-w-full min-h-9 min-w-0 w-fit rounded-full px-3 pt-2 pb-[9px] text-xs font-medium gap-0.5 overflow-hidden',
       },
     },
     compoundVariants: [
