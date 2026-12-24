@@ -59,6 +59,18 @@ export const buttonVariants = cva(
         class: 'justify-center text-center',
       },
       {
+        size: 'big',
+        class: 'justify-center text-center',
+      },
+      {
+        size: 'base',
+        class: 'justify-center text-center',
+      },
+      {
+        size: 'wishimi',
+        class: 'justify-center text-center',
+      },
+      {
         variant: 'term',
         size: 'pill',
         class: '!rounded-none h-auto px-5 py-3 text-[11px] font-medium',
