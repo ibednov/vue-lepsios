@@ -6,7 +6,7 @@ import { Primitive } from 'reka-ui'
 import { cn } from '../../../lib/cn'
 import { buttonVariants } from '.'
 
-interface Props extends PrimitiveProps {
+interface Props extends /* @vue-ignore */ PrimitiveProps {
   textAlign?: ButtonVariants['textAlign']
   variant?: ButtonVariants['variant']
   size?: ButtonVariants['size']
