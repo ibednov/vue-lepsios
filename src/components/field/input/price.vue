@@ -62,14 +62,14 @@ const handleInput = (val: string | number | undefined) => {
 
 <template>
   <div class="flex flex-col gap-1">
-    <InputGroup :class="props.class">
+    <InputGroup :class="[props.class, 'shadow-none']">
       <InputGroupInput
         :id="props.id"
         :model-value="modelValue ?? ''"
         type="text"
         inputmode="decimal"
         :placeholder="props.placeholder"
-        :class="priceError ? 'border-red-500' : ''"
+        :class="[priceError ? 'border-red-500' : '', 'shadow-none']"
         @update:model-value="handleInput"
       />
       <InputGroupAddon
