@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.3
+
+- `Tabs` pill list: horizontal scroll inside `w-full max-w-full` with hidden scrollbar, `min-w-max` list so tabs never squeeze (few tabs still stretch), triggers `shrink-0` with `px-4` and `gap-1` between tabs.
+- Add `EmptyState`: design-system empty state (`icon`, `title`, `description`, `#action` slot) — rounded-3xl `bg-lepsios-background`, centered icon + text.
+
 ## 0.9.2
 
 - Add `SegmentTabs`: pill `Tabs`/`TabsList`/`TabsTrigger` with `items` (`value`, `label`, `icon?`, `badge?`, `testId?`, `badgeTestId?`), `v-model` and a default slot for `TabsContent`.

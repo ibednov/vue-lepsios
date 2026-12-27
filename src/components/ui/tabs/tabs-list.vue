@@ -60,7 +60,7 @@ onMounted(() => {
 <template>
     <div
         ref="containerRef"
-        class="overflow-x-auto"
+        class="w-full max-w-full overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
     >
         <TabsList
             data-slot="tabs-list"
