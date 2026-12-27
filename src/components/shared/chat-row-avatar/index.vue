@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { Icon } from '@iconify/vue'
 import { Avatar, AvatarFallback, AvatarImage } from '../../ui/avatar'
 import { cn } from '../../../lib/cn'
@@ -21,6 +21,13 @@ const props = withDefaults(defineProps<ComponentProps>(), {
 })
 
 const fallbackLetter = computed(() => props.label.trim().charAt(0).toUpperCase())
+const loaded = ref(false)
+const failed = ref(false)
+
+watch(() => props.src, () => {
+  loaded.value = false
+  failed.value = false
+})
 </script>
 
 <template>
@@ -32,9 +39,11 @@ const fallbackLetter = computed(() => props.label.trim().charAt(0).toUpperCase()
             :class="cn('size-full rounded-2xl')"
         >
             <AvatarImage
-                v-if="src"
+                v-if="src && !failed"
                 :src="src"
                 :alt="label"
+                @load="loaded = true"
+                @error="failed = true"
             />
             <AvatarFallback class="rounded-2xl">
                 <span
@@ -49,7 +58,7 @@ const fallbackLetter = computed(() => props.label.trim().charAt(0).toUpperCase()
             </AvatarFallback>
         </Avatar>
         <span
-            v-if="variant === 'wish'"
+            v-if="variant === 'wish' && loaded"
             class="absolute -bottom-1 -right-1 flex size-5 items-center justify-center rounded-full bg-background text-foreground ring-1 ring-border"
         >
             <Icon

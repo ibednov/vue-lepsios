@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1
+
+- `EntityCard` `inbox`: `shrink-0` so rows keep their height inside a `flex-col` scroller.
+- `ChatRowAvatar`: `wish` variant shows one gift in the fallback when there is no photo or it fails to load; the corner badge renders only after the photo actually loads.
+
 ## 0.9.0
 
 - `FilterChip`: optional `badge` (99+ capped), `badgeTestId`, `loading`, `disabled`.
