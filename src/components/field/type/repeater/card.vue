@@ -3,7 +3,6 @@ import { Icon } from '@iconify/vue'
 import type { FieldDataInterface } from '../../../../types/field'
 import { Label } from '../../../ui/label'
 import { Button } from '../../../ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '../../../ui/card'
 import Field from '../../field.vue'
 import FieldItem from '../../item.vue'
 
@@ -44,15 +43,16 @@ const data = defineModel<FieldDataInterface>()
             v-auto-animate
             class="flex flex-col gap-4"
         >
-            <Card
+            <div
                 v-for="(_item, itemIndex) in items"
                 :key="`repeater-item-${itemIndex}`"
+                class="flex flex-col gap-3"
             >
-                <CardHeader>
+                <div>
                     <div class="flex items-center justify-between">
-                        <CardTitle class="text-sm">
+                        <div class="text-sm font-semibold">
                             {{ getItemTitle(data?.label, Number(itemIndex)) }}
-                        </CardTitle>
+                        </div>
                         <Button
                             variant="ghost"
                             size="sm"
@@ -65,8 +65,8 @@ const data = defineModel<FieldDataInterface>()
                             />
                         </Button>
                     </div>
-                </CardHeader>
-                <CardContent class="flex flex-col gap-3">
+                </div>
+                <div class="flex flex-col gap-3">
                     <template
                         v-for="(field, fieldIndex) in data?.fields"
                         :key="field.key || fieldIndex"
@@ -88,8 +88,8 @@ const data = defineModel<FieldDataInterface>()
                             />
                         </template>
                     </template>
-                </CardContent>
-            </Card>
+                </div>
+            </div>
 
             <div class="flex justify-between gap-3">
                 <Label

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.34
+
+- `ActionButton`: one primary CTA (full width, h-14, centered, `loading` spinner, `variant` default/destructive/secondary/outline).
+- Drawer (bottom): opaque filler under the sheet so the page does not show through the iOS keyboard gap; content no longer `overflow-hidden`.
+- Field repeater: items are flat (no Card box/padding), aligned with other fields.
+
 ## 0.8.28
 
 - `EntityCard`: `min-w-0` / overflow on person/inbox/thumb-row so long names cannot force page horizontal scroll.

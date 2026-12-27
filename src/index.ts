@@ -232,6 +232,7 @@ export { default as EntityCard } from './components/shared/entity-card/index.vue
 export { default as InfoCard } from './components/shared/info-card/index.vue'
 export { default as MediaCard } from './components/shared/media-card/index.vue'
 export { default as MediaChip } from './components/shared/media-chip/index.vue'
+export { default as ActionButton } from './components/shared/action-button/index.vue'
 export { default as BigButton } from './components/shared/big-button/index.vue'
 export { default as BigButtonWrapper } from './components/shared/big-button/wrapper.vue'
 export { default as IconButton } from './components/shared/icon-button/index.vue'
