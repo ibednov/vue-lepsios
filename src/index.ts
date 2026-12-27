@@ -223,6 +223,8 @@ export type {
 export { default as RadioOptionList } from './components/shared/radio-option-list/index.vue'
 export { default as FilterChip } from './components/shared/filter-chip/index.vue'
 export { default as FilterChipList } from './components/shared/filter-chip-list/index.vue'
+export { default as SegmentTabs } from './components/shared/segment-tabs/index.vue'
+export type { SegmentTab } from './components/shared/segment-tabs/index.vue'
 export { default as ChatRowAvatar } from './components/shared/chat-row-avatar/index.vue'
 export { default as ChatUnreadBadge } from './components/shared/chat-unread-badge/index.vue'
 export { default as SharedCalendar } from './components/shared/calendar/index.vue'

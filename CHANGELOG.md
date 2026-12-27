@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.2
+
+- Add `SegmentTabs`: pill `Tabs`/`TabsList`/`TabsTrigger` with `items` (`value`, `label`, `icon?`, `badge?`, `testId?`, `badgeTestId?`), `v-model` and a default slot for `TabsContent`.
+
 ## 0.9.1
 
 - `EntityCard` `inbox`: `shrink-0` so rows keep their height inside a `flex-col` scroller.
