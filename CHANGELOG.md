@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0
+
+- `FilterChip`: optional `badge` (99+ capped), `badgeTestId`, `loading`, `disabled`.
+- `FilterChipList`: optional `wrap` (flex-wrap) and `fullWidth` (default true; false shrinks to content).
+- Add `ChatRowAvatar`: rounded-2xl avatar with `friend` (initial) / `wish` (gift icon + overlapping gift badge) variants.
+- Add `ChatUnreadBadge`: rounded-full count badge, `99+` cap, `testId` (default `chat-unread-badge`).
+
 ## 0.8.34
 
 - `ActionButton`: one primary CTA (full width, h-14, centered, `loading` spinner, `variant` default/destructive/secondary/outline).
