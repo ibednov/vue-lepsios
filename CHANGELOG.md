@@ -1,3 +1,8 @@
+## 0.9.8
+
+- `ActionButton`/size `big`: restore horizontal padding (`px-6`) so buttons never render with text touching edges.
+- `StateBlock`: action slot container `mt-6 w-full max-w-xs mx-auto` for centered CTA width.
+
 # Changelog
 
 ## 0.9.5

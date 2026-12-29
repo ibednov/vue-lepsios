@@ -70,7 +70,7 @@ const isAlert = computed(() => props.variant === 'error' || props.variant === 'f
         </p>
         <div
             v-if="$slots.action || variant === 'error'"
-            class="mt-2"
+            class="mt-6 w-full max-w-xs mx-auto"
         >
             <slot name="action">
                 <Button

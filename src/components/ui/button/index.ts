@@ -39,7 +39,7 @@ export const buttonVariants = cva(
         'lg': 'h-12 rounded-md px-6 has-[>svg]:px-4',
         'full': 'w-full h-full',
         'base': 'h-14 rounded-2xl px-4 py-2 w-full',
-        'big': 'h-14 w-full rounded-full',
+        'big': 'h-14 w-full rounded-full px-6',
         wishimi: 'h-12 w-full rounded-full px-[10px] py-[10px]',
         'icon': 'size-9 p-0 justify-center',
         'empty': 'h-auto px-0 py-0',
