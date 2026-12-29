@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.4
+
+- Add `AuthorRow`: avatar (image or initial fallback) + title (`#title` slot override) + optional subtitle + `#action` slot.
+
 ## 0.9.3
 
 - `Tabs` pill list: horizontal scroll inside `w-full max-w-full` with hidden scrollbar, `min-w-max` list so tabs never squeeze (few tabs still stretch), triggers `shrink-0` with `px-4` and `gap-1` between tabs.
