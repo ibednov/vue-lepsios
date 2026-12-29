@@ -143,6 +143,43 @@ const handleClick = () => {
             <slot />
         </template>
 
+        <!-- media-card: square thumb + column, actions pinned to bottom -->
+        <template v-else-if="variant === 'media-card'">
+            <div class="flex min-w-0 items-start gap-3">
+                <div
+                    v-if="slots.leading"
+                    class="size-[88px] shrink-0 overflow-hidden rounded-2xl bg-muted"
+                >
+                    <slot name="leading" />
+                </div>
+                <div class="flex min-w-0 flex-1 flex-col gap-1">
+                    <slot name="title" />
+                    <slot name="subtitle" />
+                    <slot name="preview" />
+                    <slot name="meta" />
+                </div>
+            </div>
+            <div
+                v-if="slots.inset"
+                class="mt-3"
+            >
+                <slot name="inset" />
+            </div>
+            <div
+                v-if="slots.actions"
+                class="mt-auto flex items-center justify-end gap-2 pt-3"
+            >
+                <slot name="actions" />
+            </div>
+            <div
+                v-if="slots.footer"
+                class="mt-3"
+            >
+                <slot name="footer" />
+            </div>
+            <slot />
+        </template>
+
         <!-- thumb-row: media list item -->
         <template v-else>
             <div class="flex items-start gap-3">

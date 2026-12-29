@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.5
+
+- `EntityCard` `media-card` variant: 88px rounded-2xl square thumb, title/price/meta column, actions pinned to the bottom (`mt-auto`, `h-full`).
+
 ## 0.9.4
 
 - Add `AuthorRow`: avatar (image or initial fallback) + title (`#title` slot override) + optional subtitle + `#action` slot.
