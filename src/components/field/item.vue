@@ -168,7 +168,7 @@ const isDrawerAppearance = computed(() => data.value?.appearance === 'drawer')
       :placeholder="data.placeholder"
       :type="data.inputType || 'text'"
       :maxlength="data.maxLength"
-      :input-class="data.class"
+      :input-class="data?.class"
       :disabled="data.disabled"
       :test-id="data.testId"
       @update:model-value="emitUpdate"
@@ -238,7 +238,7 @@ const isDrawerAppearance = computed(() => data.value?.appearance === 'drawer')
         :type="data.inputType || 'text'"
         :placeholder="data.placeholder"
         :maxlength="data.maxLength"
-        :input-class="data.class"
+        :input-class="data?.class"
         :label="data.label || data.placeholder"
         :aria-label="data.inputType === 'search' ? data.label || data.placeholder : undefined"
         :test-id="data.testId"
@@ -254,7 +254,7 @@ const isDrawerAppearance = computed(() => data.value?.appearance === 'drawer')
       <FieldInputPhone
         v-if="data && data.type === 'phone'"
         :model-value="data.value"
-        :class="data.class"
+        :class="data?.class"
         :default-country="data.defaultCountry"
         :only-countries="data.onlyCountries"
         :favorites-countries="data.favoritesCountries"
@@ -288,7 +288,7 @@ const isDrawerAppearance = computed(() => data.value?.appearance === 'drawer')
         :model-value="data.value"
         :length="data.length || 6"
         :placeholder="data.placeholder"
-        :class="data.class"
+        :class="data?.class"
         :input-class="data.inputClass"
         :auto-focus="data.autoFocus"
         :full-width="data.fullWidth"
@@ -302,7 +302,7 @@ const isDrawerAppearance = computed(() => data.value?.appearance === 'drawer')
         v-if="data && data.type === 'input' && data.valueType === 'number'"
         :model-value="numberValue ?? 0"
         :min="0"
-        :class="data.class"
+        :class="data?.class"
         @update:model-value="(val) => { numberValue = val ?? 0 }"
       >
         <NumberFieldContent>
@@ -322,13 +322,13 @@ const isDrawerAppearance = computed(() => data.value?.appearance === 'drawer')
         v-if="data && data.type === 'textarea'"
         :model-value="data.value ?? ''"
         :placeholder="data.placeholder"
-        :class="data.class"
+        :class="data?.class"
         :variant="data.appearance === 'wishimi' ? 'wishimi' : 'default'"
         @update:model-value="emitUpdate"
       />
       <Label
         v-if="data.type === 'text'"
-        :class="data.class"
+        :class="data?.class"
       >
         <span
           v-if="!isShowLabel"
@@ -341,7 +341,7 @@ const isDrawerAppearance = computed(() => data.value?.appearance === 'drawer')
       <Select
         v-if="data && data.type === 'select'"
         :model-value="data.value"
-        :class="data.class"
+        :class="data?.class"
         @update:model-value="emitUpdate"
       >
         <SelectTrigger
@@ -390,7 +390,7 @@ const isDrawerAppearance = computed(() => data.value?.appearance === 'drawer')
         v-if="data.type === 'tags'"
         v-model="tagsValue"
         v-auto-animate
-        :class="data.class"
+        :class="data?.class"
       >
         <TagsInputItem
           v-for="item in tagsValue"
@@ -425,7 +425,7 @@ const isDrawerAppearance = computed(() => data.value?.appearance === 'drawer')
         :options="data.options"
         :placeholder="data.placeholder"
         :invalid-number-text="data.invalidNumberText"
-        :class="data.class"
+        :class="data?.class"
         @update:model-value="emitUpdate"
       />
       <FieldInputFile
@@ -437,7 +437,7 @@ const isDrawerAppearance = computed(() => data.value?.appearance === 'drawer')
         :max-size="data.maxSize"
         :current-image-url="data.currentImageUrl"
         :current-image-name="data.currentImageName"
-        :class="data.class"
+        :class="data?.class"
         @update:model-value="(val: File | null) => emitUpdate(val)"
       />
     </div>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
-import { defineAsyncComponent } from 'vue'
+import { computed, defineAsyncComponent, ref } from 'vue'
 import { cn } from '../../../lib/cn'
 import type { FieldInputPhoneLanguage } from '../../../types/field'
 
@@ -60,6 +60,10 @@ const props = withDefaults(defineProps<FieldInputPhoneProps>(), {
 })
 
 const modelValue = defineModel<string | null>({ default: '' })
+// Show validation only after the user leaves the field (or a parent flags the
+// field invalid without focus, e.g. on submit).
+const touched = ref(false)
+const showError = computed(() => touched.value && Boolean(props.errorMessage))
 const emit = defineEmits<{
   'input-overflow': [value: PhoneInputOverflow]
 }>()
@@ -88,19 +92,22 @@ const inputClass = [
 
 const resolvedSelectTriggerClass = () => cn(
   selectTriggerClass,
-  props.invalid && 'ring-1 ring-destructive/40',
+  props.invalid && touched.value && 'ring-1 ring-destructive/40',
   props.selectTriggerClass,
 )
 
 const resolvedInputClass = () => cn(
   inputClass,
-  props.invalid && 'ring-1 ring-destructive/40',
+  props.invalid && touched.value && 'ring-1 ring-destructive/40',
   props.inputClass,
 )
 </script>
 
 <template>
-  <div class="flex w-full flex-col gap-2">
+  <div
+    class="flex w-full flex-col gap-2"
+    @focusout="touched = true"
+  >
     <PhoneSelect
       v-model="modelValue"
       :class="cn('w-full gap-3', props.class)"
@@ -126,11 +133,11 @@ const resolvedInputClass = () => cn(
       :select-item-country-class="props.selectItemCountryClass"
       :input-class="resolvedInputClass()"
       :data-testid="props.testId ?? props.dataTestid"
-      :aria-invalid="props.invalid || undefined"
+      :aria-invalid="(props.invalid && touched) || undefined"
       @input-overflow="emit('input-overflow', $event)"
     />
     <p
-      v-if="props.errorMessage"
+      v-if="showError"
       class="m-0 text-sm font-medium text-destructive"
       role="alert"
     >
