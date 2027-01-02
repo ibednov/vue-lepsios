@@ -167,6 +167,15 @@ export {
   resolveTrackBinding,
   resolveAnalyticsConfig,
 } from './lib/analytics'
+export {
+  createFaroPlugin,
+  getFaro,
+  initFaro,
+  setFaroUser,
+  trackPageViews,
+} from './lib/observability/faro'
+export type { FaroPluginOptions, FaroRouterLike } from './lib/observability/faro'
+
 export type {
   AnalyticsApi,
   AnalyticsTrackData,
